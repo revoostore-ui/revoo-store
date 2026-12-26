@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revoo</title>
+<style>
+:root{--btn:#0066ff;--bg:#f7f5f0;--fs:16px;--imgH:220px}
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:var(--bg);color:#111;font-size:var(--fs)}
+.top{background:#000;color:#fff;text-align:center;padding:8px;font-size:13px;min-height:34px;transition:opacity .4s}
+header{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;background:#fff;position:sticky;top:0;z-index:5}
+.logo{font-size:28px;font-weight:900;letter-spacing:3px}.icon{font-size:22px;cursor:pointer}
+.hero{background:#111;color:#fff;text-align:center;padding:90px 20px}
+.hero h1{font-size:45px;margin:0}.hero p{color:#ddd}
+.btn{background:var(--btn);color:#fff;border:0;padding:13px 28px;border-radius:30px;cursor:pointer;font-weight:bold}
+.marquee{background:var(--btn);color:#fff;overflow:hidden;white-space:nowrap;padding:10px}
+.marquee div{display:inline-block;animation:m 12s linear infinite}@keyframes m{to{transform:translateX(50%)}}
+.cats,.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:15px}
+.cat,.card{background:#fff;border-radius:15px;padding:15px;text-align:center;box-shadow:0 2px 10px #0001}
+.cat{cursor:pointer;border:2px solid transparent;font-weight:bold}
+.cat.on{border-color:var(--btn);color:var(--btn)}
+.card img{width:100%;height:var(--imgH);object-fit:cover;border-radius:12px;cursor:pointer}
+.card h3{margin:10px 0 2px}
+.code{font-size:11px;color:#c4c4c4;letter-spacing:1px;margin-bottom:6px}
+.old{text-decoration:line-through;color:#888}.price{color:var(--btn);font-weight:900;font-size:20px}
+h2{text-align:center;margin:35px 0 5px}.sub{text-align:center;color:#666;padding:0 20px}
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:15px}
+.features div{background:#fff;padding:18px;border-radius:15px;text-align:center;cursor:pointer}
+.faq{padding:15px;display:grid;gap:10px}
+.faq button{background:#fff;border:0;border-radius:15px;padding:16px;font-size:16px;font-weight:bold;cursor:pointer;text-align:right;box-shadow:0 2px 10px #0001}
+footer{background:#0a2a5e;color:#fff;padding:30px 20px;margin-top:40px;line-height:2}
+footer a{color:#fff;margin:0 6px}
+.modal{display:none;position:fixed;inset:0;background:#000a;z-index:20;overflow:auto}
+.box{background:#fff;margin:30px auto;padding:20px;width:92%;max-width:520px;border-radius:18px;line-height:1.9}
+.box img{width:100%;border-radius:15px}input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:10px}
+input[type=color]{height:55px;padding:4px}
+input[type=checkbox]{width:auto;transform:scale(1.5);margin-left:10px}
+.size{padding:10px 16px;margin:4px;border:1px solid #111;background:#fff;border-radius:25px;cursor:pointer}
+.size.on{background:var(--btn);color:#fff;border-color:var(--btn)}.full{width:100%;margin-top:10px}
+.empty{grid-column:1/-1;text-align:center;color:#666;padding:30px}
+.slider{position:relative;touch-action:pan-y}
+.slider img{height:420px;object-fit:cover}
+.arrow{position:absolute;top:45%;background:#0009;color:#fff;border:0;width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer}
+.dots{text-align:center;margin:8px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ccc;margin:3px}
+.dot.on{background:var(--btn)}
+.uploads{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.upload{border:2px dashed #bbb;border-radius:15px;padding:10px;text-align:center;cursor:pointer;background:#fafafa}
+.upload img{width:100%;height:130px;object-fit:cover;border-radius:10px;display:none}
+.upload input{display:none}
+.cmd{background:#111;color:#fff;border-radius:15px;padding:15px}
+.cmd input{background:#fff}
+#cmdReply{color:#7CFC9A;font-weight:bold;min-height:24px}
+.drawer{display:none;position:fixed;inset:0;background:#000a;z-index:30}
+.menu{background:#fff;width:78%;max-width:320px;height:100%;padding:20px;overflow:auto}
+.menu h3{margin-top:25px}
+.menu button,.menu a{display:block;width:100%;text-align:right;background:#f4f4f4;border:0;border-radius:12px;padding:14px;margin:8px 0;font-size:16px;font-weight:bold;color:#111;text-decoration:none;cursor:pointer}
+.menu .close{background:#111;color:#fff;text-align:center}
+.adminBtns{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:15px}
+.adminBtns button{background:#111;color:#fff;border:0;border-radius:15px;padding:18px 8px;font-size:16px;font-weight:bold;cursor:pointer}
+.adminBtns button.on{background:var(--btn)}
+.adminSec{display:none;border:2px solid #eee;border-radius:15px;padding:15px;margin-bottom:15px}
+.payBtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.payBtns button{background:#f4f4f4;border:2px solid transparent;border-radius:12px;padding:14px 4px;font-weight:bold;cursor:pointer}
+.payBtns button.on{border-color:var(--btn);color:var(--btn);background:#eef5ff}
+.payBox{display:none;background:#111;color:#fff;border-radius:15px;padding:15px;text-align:center}
+.payBox .num{font-size:24px;font-weight:900;letter-spacing:2px;direction:ltr}
+.cartItem{display:flex;justify-content:space-between;align-items:center;background:#f7f7f7;border-radius:12px;padding:10px 12px;margin:8px 0}
+.removeBtn{background:#e53935;color:#fff;border:0;border-radius:20px;padding:8px 14px;font-weight:bold;cursor:pointer;white-space:nowrap}
+@media(min-width:800px){.cats{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(4,1fr)}.features{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="top" id="topBar">REVOO</div>
+<header><span class="icon" onclick="openCart()">🛒 <b id="count">0</b></span><div class="logo">REVOO</div><span class="icon" onclick="openMenu()">☰</span></header>
+<div class="drawer" id="drawer" onclick="if(event.target==this)closeMenu()">
+<div class="menu">
+<button class="close" onclick="closeMenu()">✕ إغلاق</button>
+<h2 style="text-align:right">REVOO</h2>
+<h3>الأقسام</h3>
+<button onclick="menuCat('الكل')">كل المنتجات</button>
+<button onclick="menuCat('بلوفرات')">🧶 بلوفرات</button>
+<button onclick="menuCat('جواكت')">🧥 جواكت</button>
+<button onclick="menuCat('سويت شيرت')">👕 سويت شيرت</button>
+<button onclick="menuCat('سوت')">👖 سوت</button>
+<h3>تابعنا</h3>
+<span id="menuSocial"></span>
+<h3>الإدارة</h3>
+<button onclick="adminTap()">Admin</button>
+</div></div>
+<section class="hero"><h1 id="heroTitle">WINTER IS COMING</h1><p id="heroSub">Less Noise. More Character</p><button class="btn" onclick="showCategory('الكل')">SHOP NOW</button></section>
+<div class="marquee"><div id="marqueeText">UP TO 45% OFF • UP TO 45% OFF • UP TO 45% OFF • UP TO 45% OFF •</div></div>
+<div id="catsSec">
+<h2>تسوق حسب الفئة</h2>
+<div class="cats">
+<div class="cat" data-cat="بلوفرات" onclick="showCategory('بلوفرات')">🧶<br>بلوفرات</div>
+<div class="cat" data-cat="جواكت" onclick="showCategory('جواكت')">🧥<br>جواكت</div>
+<div class="cat" data-cat="سويت شيرت" onclick="showCategory('سويت شيرت')">👕<br>سويت شيرت</div>
+<div class="cat" data-cat="سوت" onclick="showCategory('سوت')">👖<br>سوت</div></div>
+</div>
+<h2>REVOO</h2><p class="sub">Less Noise. More Character<br>قطع شتوية بخامات تقيلة وتفاصيل بسيطة تليق عليك.</p>
+<h2 id="shop">كل المنتجات</h2>
+<p class="sub"><button class="btn" onclick="showCategory('الكل')">عرض الكل</button></p>
+<div class="grid" id="products"></div>
+<div class="features" id="featuresSec">
+<div onclick="showInfo('quality')">⭐<br>جودة عالية</div>
+<div onclick="showInfo('return')">↩️<br>استبدال واسترجاع</div>
+<div onclick="showInfo('shipping')">🚚<br>شحن سريع</div>
+<div onclick="showInfo('cash')">💵<br>الدفع عند الاستلام</div></div>
+<div id="faqSec">
+<h2>الأسئلة الشائعة</h2>
+<div class="faq">
+<button onclick="showInfo('shipping')">الشحن بياخد قد ايه؟</button>
+<button onclick="showInfo('cash')">الدفع ازاي؟</button>
+<button onclick="showInfo('return')">ينفع أستبدل أو أرجع؟</button>
+<button onclick="showInfo('check')">ينفع أعاين قبل ما أستلم؟</button>
+</div></div>
+<footer><b>REVOO</b><br>الأقسام: بلوفرات، جواكت، سويت شيرت، سوت<br>سياسة الشحن | الاستبدال والاسترجاع | الخصوصية<br><span id="social"></span><br>© Revoo</footer>
+<div class="modal" id="infoModal"><div class="box"><h3 id="infoTitle"></h3><p id="infoText"></p>
+<button class="btn full" onclick="closeAll()">تمام، فهمت</button></div></div>
+<div class="modal" id="productModal"><div class="box" id="productBox"></div></div>
+<div class="modal" id="cartModal"><div class="box">
+<h3>إتمام الطلب</h3><div id="cartItems"></div>
+<input id="cname" placeholder="اسمك بالكامل"><input id="cphone" placeholder="رقم الهاتف">
+<select id="cgov" onchange="calcTotal()"><option value="">اختار المحافظة</option></select>
+<input id="cemail" placeholder="البريد الإلكتروني">
+<textarea id="caddress" placeholder="العنوان بالتفصيل"></textarea>
+<textarea id="cnotes" placeholder="ملاحظات الطلب"></textarea>
+<h3>طريقة الدفع</h3>
+<div class="payBtns">
+<button id="payCod" class="on" onclick="choosePay('cod')">💵 عند الاستلام</button>
+<button id="payWallet" onclick="choosePay('wallet')">📱 محفظة</button>
+<button id="payInsta" onclick="choosePay('instapay')">⚡ إنستا باي</button>
+</div>
+<div class="payBox" id="payBox">
+<div id="payTitle"></div>
+<div class="num" id="payNum"></div>
+<button class="btn full" onclick="copyPayNum()">📋 نسخ الرقم</button>
+<p style="font-size:13px">حول المبلغ وبعدين دوس إتمام الطلب وابعت سكرين شوت التحويل</p>
+</div>
+<h3 id="total"></h3><button class="btn full" onclick="sendOrder()">إتمام الطلب</button>
+<button class="full" onclick="closeAll()">إغلاق</button></div></div>
+<div class="modal" id="adminModal"><div class="box">
+<div id="pinBox"><h3>دخول الأدمن</h3>
+<input id="aemail" type="email" placeholder="إيميل الأدمن">
+<input id="apass" type="password" placeholder="الباسورد">
+<button class="btn full" onclick="login()">دخول</button></div>
+<div id="panel" style="display:none">
+<h3>لوحة التحكم</h3>
+<div class="adminBtns">
+<button onclick="showSec('secCmd',this)">🤖 أوامر</button>
+<button onclick="showSec('secProducts',this)">🧥 المنتجات</button>
+<button onclick="showSec('secDesign',this)">🎨 الألوان والشكل</button>
+<button onclick="showSec('secTexts',this)">✍️ النصوص</button>
+<button onclick="showSec('secSections',this)">👁️ الأقسام</button>
+<button onclick="showSec('secDiscount',this)">💸 الخصم</button>
+<button onclick="showSec('secShip',this)">🚚 الشحن</button>
+<button onclick="showSec('secPay',this)">💳 الدفع</button>
+<button onclick="showSec('secMsg',this)">💬 رسالة الطلب</button>
+<button onclick="showSec('secSocial',this)">🔗 السوشيال</button>
+</div>
+<div class="adminSec" id="secCmd"><div class="cmd"><h3>🤖 اطلب تعديل</h3>
+<input id="command" placeholder="مثال: غير لون الزرار احمر">
+<button class="btn full" onclick="runCommand()">نفذ</button>
+<p id="cmdReply"></p>
+<p style="font-size:13px">جرب: غير لون الخلفية اسود / اخفي الاسئلة الشائعة / اظهر الفئات / اعمل خصم 20% / كبر الخط / صغر الصور / خلي الشحن مجاني فوق 2500</p></div></div>
+<div class="adminSec" id="secProducts">
+<h3 id="formTitle">إضافة منتج جديد</h3>
+<input id="pid" type="hidden"><input id="pname" placeholder="اسم المنتج">
+<input id="pcode" placeholder="كود المنتج (مثال RV-001)">
+<select id="pcat"><option>بلوفرات</option><option>جواكت</option><option selected>سويت شيرت</option><option>سوت</option></select>
+<input id="pprice" type="number" placeholder="السعر بعد الخصم"><input id="pold" type="number" placeholder="السعر قبل الخصم">
+<p><b>صور المنتج، دوس واختار من الموبايل</b></p>
+<div class="uploads">
+<label class="upload"><span id="upText0">📷 صورة 1</span><img id="prev0"><input type="file" accept="image/*" onchange="pickImage(this,0)"></label>
+<label class="upload"><span id="upText1">📷 صورة 2</span><img id="prev1"><input type="file" accept="image/*" onchange="pickImage(this,1)"></label>
+<label class="upload"><span id="upText2">📷 صورة 3</span><img id="prev2"><input type="file" accept="image/*" onchange="pickImage(this,2)"></label>
+<label class="upload"><span id="upText3">📷 صورة 4</span><img id="prev3"><input type="file" accept="image/*" onchange="pickImage(this,3)"></label>
+</div>
+<textarea id="pdetails" placeholder="تفاصيل الخامة"></textarea>
+<button class="btn full" onclick="saveProduct()">حفظ المنتج</button>
+<button class="full" onclick="clearProductForm()">منتج جديد</button>
+<div id="adminList"></div></div>
+<div class="adminSec" id="secDesign"><h3>🎨 الألوان والشكل</h3>
+<label>لون الزراير</label><input id="sbtn" type="color">
+<label>لون الخلفية</label><input id="sbg" type="color">
+<label>حجم الخط</label><input id="sfs" type="range" min="13" max="20">
+<label>طول صورة المنتج</label><input id="simgH" type="range" min="150" max="320">
+<button class="btn full" onclick="saveSettings()">حفظ</button></div>
+<div class="adminSec" id="secTexts"><h3>✍️ النصوص</h3>
+<input id="shero" placeholder="العنوان الرئيسي">
+<input id="sherosub" placeholder="الكلام اللي تحت العنوان">
+<input id="smarquee" placeholder="الشريط المتحرك">
+<button class="btn full" onclick="saveSettings()">حفظ</button></div>
+<div class="adminSec" id="secSections"><h3>👁️ الأقسام</h3>
+<p><label><input type="checkbox" id="sshowCats"> إظهار الفئات</label></p>
+<p><label><input type="checkbox" id="sshowFeatures"> إظهار المميزات</label></p>
+<p><label><input type="checkbox" id="sshowFaq"> إظهار الأسئلة الشائعة</label></p>
+<button class="btn full" onclick="saveSettings()">حفظ</button></div>
+<div class="adminSec" id="secDiscount"><h3>💸 الخصم</h3>
+<input id="sdiscount" type="number" placeholder="نسبة الخصم على كل المنتجات %">
+<p>اكتب 0 لو مش عايز خصم</p>
+<button class="btn full" onclick="saveSettings()">حفظ</button></div>
+<div class="adminSec" id="secShip"><h3>🚚 الشحن</h3>
+<input id="sfree" type="number" placeholder="الشحن المجاني فوق كام">
+<textarea id="sship" rows="10" placeholder="القاهرة=60"></textarea>
+<button class="btn full" onclick="saveSettings()">حفظ</button></div>
+<div class="adminSec" id="secPay"><h3>💳 الدفع</h3>
+<input id="swallet" placeholder="رقم المحفظة">
+<input id="sinstapay" placeholder="رقم أو اسم إنستا باي">
+<button class="btn full" onclick="saveSettings()">حفظ</button></div>
+<div class="adminSec" id="secMsg"><h3>💬 رسالة الطلب</h3>
+<select id="smsg">
+<option value="code">كود بس</option>
+<option value="name">اسم بس من غير كود</option>
+</select>
+<button class="btn full" onclick="saveSettings()">حفظ</button></div>
+<div class="adminSec" id="secSocial"><h3>🔗 السوشيال</h3>
+<input id="sface" placeholder="لينك فيسبوك"><input id="sinsta" placeholder="لينك إنستجرام">
+<input id="stiktok" placeholder="لينك تيك توك"><input id="swhats" placeholder="رقم واتساب الطلبات">
+<button class="btn full" onclick="saveSettings()">حفظ</button></div>
+<button class="btn full" style="background:#111" onclick="finishAdmin()">خلصت</button>
+<button class="full" onclick="logout()">تسجيل خروج</button></div>
+<button class="full" onclick="closeAll()">إغلاق</button></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:"AIzaSyAXy-rgyaE2WUX8p0k63L0rNQcTM0ZrZXU",authDomain:"revoo-store.firebaseapp.com",projectId:"revoo-store",storageBucket:"revoo-store.firebasestorage.app",messagingSenderId:"819054891189",appId:"1:819054891189:web:259923db1ec1370dae6efc"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.firestore();
+const defaultShip=`القاهرة=60
+الجيزة=60
+القليوبية=60
+الإسكندرية=80
+الشرقية=75
+الدقهلية=80
+الغربية=80
+المنوفية=75
+البحيرة=85
+كفر الشيخ=85
+دمياط=85
+بورسعيد=85
+الإسماعيلية=85
+السويس=85
+الفيوم=90
+بني سويف=90
+المنيا=95
+أسيوط=100
+سوهاج=105
+قنا=110
+الأقصر=115
+أسوان=120
+البحر الأحمر=130
+مطروح=140
+شمال سيناء=150
+جنوب سيناء=150
+الوادي الجديد=150`;
+let settings={whats:"01093698073",ship:defaultShip,
+face:"https://www.facebook.com/share/1CgcrMTFd4/",
+insta:"https://www.instagram.com/revostore_eg",
+tiktok:"https://www.tiktok.com/@revo.stoer",
+btn:"#0066ff",bg:"#f7f5f0",hero:"WINTER IS COMING",
+herosub:"Less Noise. More Character",
+marquee:"UP TO 45% OFF • UP TO 45% OFF • UP TO 45% OFF • UP TO 45% OFF •",
+free:1999,msg:"code",discount:0,fs:16,imgH:220,
+showCats:true,showFeatures:true,showFaq:true,
+wallet:"01093698073",instapay:"01093698073"};
+let currentCat="الكل",payMethod="cod";
+let products=[
+{id:"1",code:"RV-001",name:"Sweatshirt",cat:"سويت شيرت",price:899,old:1299,images:["https://i.postimg.cc/fT90g5z9/IMG-20261028-WA0023.jpg"],details:"خامة تقيلة مريحة"},
+{id:"2",code:"RV-002",name:"Hoodie",cat:"سويت شيرت",price:999,old:1499,images:["https://via.placeholder.com/600x700"],details:"قطن مبطن"},
+{id:"3",code:"RV-003",name:"Jacket",cat:"جواكت",price:1499,old:2199,images:["https://via.placeholder.com/600x700"],details:"خامة شتوية"},
+{id:"4",code:"RV-004",name:"Suit Set",cat:"سوت",price:1699,old:2499,images:["https://via.placeholder.com/600x700"],details:"سوت كامل"},
+{id:"5",code:"RV-005",name:"Pullover",cat:"بلوفرات",price:1099,old:1599,images:["https://via.placeholder.com/600x700"],details:"بلوفر صوف تقيل"}];
+let cart=[],current=null,currentSize="L",imgIndex=0,touchX=0,adminClicks=0,adminTimer=null;
+let uploadedImages=["","","",""];
+let topIndex=0;
+setInterval(()=>{let msgs=["REVOO","عروض حصرية","شحن مجاني للطلبات فوق "+(settings.free||1999)+" جنيه داخل القليوبية والقاهرة"];
+topBar.style.opacity=0;setTimeout(()=>{topIndex=(topIndex+1)%msgs.length;topBar.innerText=msgs[topIndex];topBar.style.opacity=1},400)},2500);
+function openMenu(){drawer.style.display="block"}
+function closeMenu(){drawer.style.display="none"}
+function menuCat(cat){closeMenu();showCategory(cat)}
+function showSec(id,btn){
+document.querySelectorAll(".adminSec").forEach(s=>s.style.display="none");
+document.querySelectorAll(".adminBtns button").forEach(b=>b.classList.remove("on"));
+document.getElementById(id).style.display="block";
+if(btn)btn.classList.add("on")}
+function choosePay(m){payMethod=m;
+payCod.classList.toggle("on",m=="cod");
+payWallet.classList.toggle("on",m=="wallet");
+payInsta.classList.toggle("on",m=="instapay");
+if(m=="cod"){payBox.style.display="none";return}
+payBox.style.display="block";
+payTitle.innerText=m=="wallet"?"📱 حول على رقم المحفظة ده":"⚡ حول على إنستا باي ده";
+payNum.innerText=m=="wallet"?(settings.wallet||""):(settings.instapay||"")}
+async function copyPayNum(){let num=payNum.innerText.trim();
+try{await navigator.clipboard.writeText(num);alert("اتنسخ الرقم: "+num)}
+catch(e){let t=document.createElement("textarea");t.value=num;document.body.appendChild(t);
+t.select();document.execCommand("copy");t.remove();alert("اتنسخ الرقم: "+num)}}
+function payName(){return payMethod=="wallet"?"محفظة":payMethod=="instapay"?"إنستا باي":"الدفع عند الاستلام"}
+function priceOf(p){let d=Number(settings.discount)||0;
+return Math.round(Number(p.price)*(100-d)/100)}
+function applySettings(){
+document.documentElement.style.setProperty("--btn",settings.btn||"#0066ff");
+document.documentElement.style.setProperty("--bg",settings.bg||"#f7f5f0");
+document.documentElement.style.setProperty("--fs",(settings.fs||16)+"px");
+document.documentElement.style.setProperty("--imgH",(settings.imgH||220)+"px");
+heroTitle.innerText=settings.hero||"WINTER IS COMING";
+heroSub.innerText=settings.herosub||"";
+marqueeText.innerText=settings.marquee||"";
+catsSec.style.display=settings.showCats===false?"none":"block";
+featuresSec.style.display=settings.showFeatures===false?"none":"grid";
+faqSec.style.display=settings.showFaq===false?"none":"block"}
+function imgs(p){return (p.images&&p.images.length?p.images:[p.image]).filter(Boolean)}
+function codeOf(p){return p.code||("RV-"+p.id)}
+function pickImage(input,i){let file=input.files[0];if(!file)return;
+let reader=new FileReader();
+reader.onload=e=>{let img=new Image();
+img.onload=()=>{let max=900;let scale=Math.min(1,max/Math.max(img.width,img.height));
+let canvas=document.createElement("canvas");
+canvas.width=img.width*scale;canvas.height=img.height*scale;
+canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+uploadedImages[i]=canvas.toDataURL("image/jpeg",0.72);
+showPreview(i)};
+img.src=e.target.result};
+reader.readAsDataURL(file)}
+function showPreview(i){let prev=document.getElementById("prev"+i);
+let text=document.getElementById("upText"+i);
+if(uploadedImages[i]){prev.src=uploadedImages[i];prev.style.display="block";text.innerText="✅ صورة "+(i+1)}
+else{prev.style.display="none";text.innerText="📷 صورة "+(i+1)}}
+function shipRates(){let r={};(settings.ship||defaultShip).split("\n").forEach(l=>{let[a,b]=l.split("=");if(a&&b)r[a.trim()]=Number(b)});return r}
+function fillGovs(){let old=cgov.value;let r=shipRates();
+cgov.innerHTML=`<option value="">اختار المحافظة</option>`+Object.keys(r).map(g=>`<option value="${g}">${g} - شحن ${r[g]} جنيه</option>`).join("");
+cgov.value=old}
+function shippingCost(sub){let g=cgov.value;if(!g)return 0;
+if(sub>(settings.free||1999)&&(g=="القاهرة"||g=="القليوبية"))return 0;
+return shipRates()[g]||0}
+function calcTotal(){let sub=cart.reduce((a,p)=>a+priceOf(p),0);
+let ship=shippingCost(sub);
+document.getElementById("total").innerHTML=
+`سعر القطع: ${sub} جنيه<br>الشحن: ${cgov.value?(ship==0?"مجاني":ship+" جنيه"):"اختار المحافظة"}<br>الإجمالي: ${sub+ship} جنيه | عدد القطع: ${cart.length}`;
+return{sub,ship,total:sub+ship}}
+const infos={
+quality:["⭐ جودة عالية","خامات تقيلة ومريحة، وتقفيل نضيف يخلي القطعة تعيش معاك."],
+return:["↩️ استبدال واسترجاع","لو المقاس مش مظبوط أو في عيب، كلمنا واتساب على 01093698073."],
+shipping:["🚚 شحن سريع","الشحن من 2 لـ 5 أيام عمل، وسعره بيظهر حسب محافظتك."],
+cash:["💵 الدفع","الدفع عند الاستلام، أو محفظة، أو إنستا باي."],
+check:["👀 المعاينة قبل الاستلام","تقدر تعاين القطعة قدام المندوب قبل ما تستلم وتدفع."]};
+function showInfo(k){infoTitle.innerText=infos[k][0];infoText.innerText=infos[k][1];infoModal.style.display="block"}
+function showCategory(cat){currentCat=cat;render();document.getElementById("shop").scrollIntoView({behavior:"smooth"})}
+db.collection("products").onSnapshot(s=>{if(!s.empty){products=s.docs.map(d=>({id:d.id,...d.data()}));render()}},e=>console.log(e));
+db.collection("settings").doc("main").onSnapshot(d=>{if(d.exists){settings={...settings,...d.data()};render()}},e=>console.log(e));
+auth.onAuthStateChanged(u=>{pinBox.style.display=u?"none":"block";panel.style.display=u?"block":"none";
+if(u){fillAdmin();render()}});
+function fillAdmin(){
+sface.value=settings.face||"";sinsta.value=settings.insta||"";stiktok.value=settings.tiktok||"";
+swhats.value=settings.whats||"";sship.value=settings.ship||defaultShip;
+sbtn.value=settings.btn||"#0066ff";sbg.value=settings.bg||"#f7f5f0";
+shero.value=settings.hero||"";sherosub.value=settings.herosub||"";
+smarquee.value=settings.marquee||"";sfree.value=settings.free||1999;
+smsg.value=settings.msg=="name"?"name":"code";sdiscount.value=settings.discount||0;
+sfs.value=settings.fs||16;simgH.value=settings.imgH||220;
+swallet.value=settings.wallet||"";sinstapay.value=settings.instapay||"";
+sshowCats.checked=settings.showCats!==false;
+sshowFeatures.checked=settings.showFeatures!==false;
+sshowFaq.checked=settings.showFaq!==false}
+function readAdmin(){
+settings={...settings,face:sface.value,insta:sinsta.value,tiktok:stiktok.value,whats:swhats.value,ship:sship.value,
+btn:sbtn.value,bg:sbg.value,hero:shero.value,herosub:sherosub.value,
+marquee:smarquee.value,free:Number(sfree.value)||1999,msg:smsg.value,
+discount:Number(sdiscount.value)||0,fs:Number(sfs.value)||16,imgH:Number(simgH.value)||220,
+wallet:swallet.value,instapay:sinstapay.value,
+showCats:sshowCats.checked,showFeatures:sshowFeatures.checked,showFaq:sshowFaq.checked}}
+function norm(t){return t.replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").trim()}
+const colors={"احمر":"#e53935","اسود":"#111111","ازرق":"#0066ff","اخضر":"#1da851","بنفسجي":"#7b1fa2","برتقالي":"#fb8c00","وردي":"#ec407a","بينك":"#ec407a","اصفر":"#f9a825","ابيض":"#ffffff","رمادي":"#757575","دهبي":"#c9a227","ذهبي":"#c9a227","بني":"#6d4c41","كحلي":"#0a2a5e"};
+async function runCommand(){
+let raw=command.value.trim();
+let c=norm(raw);
+if(!c){cmdReply.innerText="اكتب طلبك الأول";return}
+readAdmin();
+let done="";
+let colorName=Object.keys(colors).find(k=>c.includes(k));
+let num=c.match(/\d+/);
+if(c.includes("اخفي")||c.includes("شيل")){
+if(c.includes("اسئله")){settings.showFaq=false;done="خفيت الأسئلة الشائعة"}
+else if(c.includes("فئات")||c.includes("اقسام")){settings.showCats=false;done="خفيت الفئات"}
+else if(c.includes("مميزات")){settings.showFeatures=false;done="خفيت المميزات"}}
+else if(c.includes("اظهر")||c.includes("رجع")){
+if(c.includes("اسئله")){settings.showFaq=true;done="ظهرت الأسئلة الشائعة"}
+else if(c.includes("فئات")||c.includes("اقسام")){settings.showCats=true;done="ظهرت الفئات"}
+else if(c.includes("مميزات")){settings.showFeatures=true;done="ظهرت المميزات"}}
+else if(c.includes("خصم")){
+if(num){settings.discount=Number(num[0]);done="عملت خصم "+num[0]+"% على كل المنتجات"}
+else done="قولي الخصم كام في المية"}
+else if(c.includes("كبر الخط")){settings.fs=Math.min(20,(settings.fs||16)+1);done="كبرت الخط"}
+else if(c.includes("صغر الخط")){settings.fs=Math.max(13,(settings.fs||16)-1);done="صغرت الخط"}
+else if(c.includes("كبر الصور")){settings.imgH=Math.min(320,(settings.imgH||220)+30);done="كبرت صور المنتجات"}
+else if(c.includes("صغر الصور")){settings.imgH=Math.max(150,(settings.imgH||220)-30);done="صغرت صور المنتجات"}
+else if(c.includes("زرار")||c.includes("زراير")||c.includes("ازرار")){
+if(colorName){settings.btn=colors[colorName];done="غيرت لون الزراير لـ "+colorName}
+else done="قولي لون ايه، زي احمر او اسود او ازرق"}
+else if(c.includes("خلفيه")){
+if(colorName){settings.bg=colors[colorName];done="غيرت لون الخلفية لـ "+colorName}
+else done="قولي لون الخلفية ايه"}
+else if(c.includes("شحن")&&c.includes("مجاني")){
+if(num){settings.free=Number(num[0]);done="الشحن المجاني بقى فوق "+num[0]+" جنيه"}
+else done="قولي فوق كام، زي فوق 2500"}
+else if(c.includes("رساله")){
+if(c.includes("كود")){settings.msg="code";done="رسالة الطلب بقت كود بس من غير صورة"}
+else if(c.includes("اسم")){settings.msg="name";done="رسالة الطلب بقت اسم بس"}
+else done="قولي الرسالة تبقى كود بس ولا اسم بس"}
+else if(c.includes("العنوان الرئيسي")){
+let t=raw.split("العنوان الرئيسي")[1];t=t?t.trim():"";
+if(t){settings.hero=t;done="غيرت العنوان الرئيسي لـ "+t}}
+else if(c.includes("الشريط")){
+let t=raw.split("الشريط")[1];t=t?t.trim():"";
+if(t){settings.marquee=t;done="غيرت الشريط المتحرك"}}
+else if(colorName){
+settings.btn=colors[colorName];done="غيرت لون الزراير لـ "+colorName}
+if(!done){cmdReply.innerText="مفهمتش الطلب ده، جرب زي الأمثلة اللي تحت";return}
+cmdReply.innerText="⏳ بنفذ: "+done;
+fillAdmin();applySettings();render();
+try{await db.collection("settings").doc("main").set(settings);
+command.value="";cmdReply.innerText="✅ اتنفذ: "+done}
+catch(e){cmdReply.innerText="محصلش حفظ: "+e.message}}
+function render(){fillGovs();applySettings();
+document.getElementById("shop").innerText=currentCat=="الكل"?"كل المنتجات":currentCat;
+document.querySelectorAll(".cat").forEach(c=>c.classList.toggle("on",c.dataset.cat==currentCat));
+let list=currentCat=="الكل"?products:products.filter(p=>(p.cat||"سويت شيرت")==currentCat);
+document.getElementById("products").innerHTML=list.length?list.map(p=>`
+<div class="card"><img src="${imgs(p)[0]}" onclick="openProduct('${p.id}')"><h3>${p.name}</h3>
+<div class="code">${codeOf(p)}</div>
+<span class="old">${settings.discount?p.price:(p.old||"")} جنيه</span> <span class="price">${priceOf(p)} جنيه</span><br><br>
+<button class="btn" onclick="openProduct('${p.id}')">عرض المنتج</button></div>`).join("")
+:`<div class="empty">لسه مفيش منتجات في ${currentCat}</div>`;
+let socialHtml=
+(settings.face?`<a href="${settings.face}" target="_blank">Facebook</a>`:"")+
+(settings.insta?`<a href="${settings.insta}" target="_blank">Instagram</a>`:"")+
+(settings.tiktok?`<a href="${settings.tiktok}" target="_blank">TikTok</a>`:"");
+document.getElementById("social").innerHTML=socialHtml;
+document.getElementById("menuSocial").innerHTML=socialHtml;
+document.getElementById("adminList").innerHTML=products.map(p=>`<p>${p.name} | ${codeOf(p)} (${p.cat||"سويت شيرت"}) - ${p.price} جنيه
+<button onclick="editProduct('${p.id}')">تعديل</button> <button onclick="deleteProduct('${p.id}')">مسح</button></p>`).join("")}
+function openProduct(id){current=products.find(p=>p.id==id);imgIndex=0;drawProduct();productModal.style.display="block"}
+function drawProduct(){let list=imgs(current);
+productBox.innerHTML=`<div class="slider" ontouchstart="touchX=event.touches[0].clientX" ontouchend="swipe(event)">
+<img src="${list[imgIndex]}">
+${list.length>1?`<button class="arrow" style="right:8px" onclick="moveImg(1)">›</button>
+<button class="arrow" style="left:8px" onclick="moveImg(-1)">‹</button>`:""}
+</div>
+<div class="dots">${list.map((_,i)=>`<span class="dot ${i==imgIndex?"on":""}"></span>`).join("")}</div>
+<h3>${current.name}</h3><div class="code">${codeOf(current)}</div><p>${current.details||""}</p>
+<span class="old">${settings.discount?current.price:(current.old||"")} جنيه</span> <span class="price">${priceOf(current)} جنيه</span><br>
+${["M","L","XL","2XL"].map(s=>`<button class="size ${s==currentSize?"on":""}" onclick="currentSize='${s}';drawProduct()">${s}</button>`).join("")}
+<button class="btn full" onclick="addCart()">أضف للسلة</button><button class="full" onclick="closeAll()">إغلاق</button>`}
+function moveImg(d){let list=imgs(current);imgIndex=(imgIndex+d+list.length)%list.length;drawProduct()}
+function swipe(e){let dx=e.changedTouches[0].clientX-touchX;if(dx>40)moveImg(1);if(dx<-40)moveImg(-1)}
+function addCart(){cart.push({...current,size:currentSize});count.innerText=cart.length;closeAll();alert("اتضاف للسلة")}
+function drawCart(){
+cartItems.innerHTML=cart.length?cart.map((p,i)=>`
+<div class="cartItem"><span>${p.name} | ${codeOf(p)}<br>مقاس ${p.size} - ${priceOf(p)} جنيه</span>
+<button class="removeBtn" onclick="removeItem(${i})">❌ إلغاء</button></div>`).join("")
+:"السلة فاضية";
+count.innerText=cart.length;calcTotal()}
+function removeItem(i){cart.splice(i,1);drawCart()}
+function openCart(){drawCart();cartModal.style.display="block"}
+function sendOrder(){
+if(cart.length==0){alert("عملية مرفوضة، السلة فاضية");return}
+if(!cgov.value){alert("اختار المحافظة الأول");return}
+let t=calcTotal();
+let lines=[];
+lines.push("🛍️ *طلب جديد من REVOO*");
+lines.push("━━━━━━━━━━");
+lines.push("👤 الاسم: "+cname.value);
+lines.push("📞 الهاتف: "+cphone.value);
+lines.push("📍 المحافظة: "+cgov.value);
+lines.push("🏠 العنوان: "+caddress.value);
+if(cemail.value)lines.push("✉️ الإيميل: "+cemail.value);
+lines.push("");
+lines.push("🧥 *المنتجات:*");
+cart.forEach((p,i)=>{
+lines.push((i+1)+") "+p.name);
+if(settings.msg!="name")lines.push("   الكود: "+codeOf(p));
+lines.push("   المقاس: "+p.size);
+lines.push("   السعر: "+priceOf(p)+" جنيه");
+lines.push("");
+});
+lines.push("━━━━━━━━━━");
+lines.push("💰 سعر القطع: "+t.sub+" جنيه");
+lines.push("🚚 الشحن: "+(t.ship==0?"مجاني":t.ship+" جنيه"));
+lines.push("✅ *الإجمالي: "+t.total+" جنيه*");
+lines.push("💳 طريقة الدفع: "+payName());
+if(cnotes.value)lines.push("📝 ملاحظات: "+cnotes.value);
+let msg=encodeURIComponent(lines.join("\n"));
+let num=settings.whats.replace(/^0/,"20");
+window.open("https://wa.me/"+num+"?text="+msg)}
+function adminTap(){adminClicks++;clearTimeout(adminTimer);
+adminTimer=setTimeout(()=>adminClicks=0,1500);
+if(adminClicks>=3){adminClicks=0;closeMenu();adminModal.style.display="block"}}
+async function login(){try{await auth.signInWithEmailAndPassword(aemail.value.trim(),apass.value);alert("دخلت بنجاح")}
+catch(e){alert("الإيميل أو الباسورد غلط")}}
+function logout(){auth.signOut();closeAll()}
+function clearProductForm(){
+pid.value="";pname.value="";pcode.value="";pcat.value="سويت شيرت";
+pprice.value="";pold.value="";pdetails.value="";
+uploadedImages=["","","",""];
+document.querySelectorAll(".upload input").forEach(x=>x.value="");
+[0,1,2,3].forEach(showPreview);
+formTitle.innerText="إضافة منتج جديد";
+adminModal.scrollTop=0;pname.focus()}
+async function saveProduct(silent){
+if(!pname.value.trim()){if(!silent)alert("اكتب اسم المنتج");return}
+let images=uploadedImages.filter(Boolean);
+if(!images.length){if(!silent)alert("اختار صورة واحدة على الأقل");return}
+let id=pid.value||String(Date.now());
+let code=pcode.value.trim()||("RV-"+String(products.length+1).padStart(3,"0"));
+let p={name:pname.value,code:code,cat:pcat.value,price:Number(pprice.value),old:Number(pold.value),image:images[0],images:images,details:pdetails.value};
+try{await db.collection("products").doc(id).set(p);
+clearProductForm();
+if(!silent)alert("اتحفظ، الخانات جاهزة لمنتج جديد")}
+catch(e){alert("محصلش حفظ: "+e.message)}}
+function editProduct(id){let p=products.find(x=>x.id==id);let list=imgs(p);
+pid.value=p.id;pname.value=p.name;pcode.value=p.code||"";pcat.value=p.cat||"سويت شيرت";
+pprice.value=p.price;pold.value=p.old;pdetails.value=p.details||"";
+uploadedImages=[list[0]||"",list[1]||"",list[2]||"",list[3]||""];
+[0,1,2,3].forEach(showPreview);
+showSec('secProducts');
+formTitle.innerText="تعديل منتج: "+p.name;
+adminModal.scrollTop=0}
+async function deleteProduct(id){if(confirm("تمسح المنتج؟")){try{await db.collection("products").doc(id).delete();if(pid.value==id)clearProductForm()}catch(e){alert(e.message)}}}
+async function saveSettings(silent){readAdmin();
+try{await db.collection("settings").doc("main").set(settings);render();if(!silent)alert("اتحفظت الإعدادات")}catch(e){alert("محصلش حفظ: "+e.message)}}
+async function finishAdmin(){if(pname.value.trim())await saveProduct(true);
+await saveSettings(true);closeAll();window.scrollTo({top:0,behavior:"smooth"});alert("اتحفظت التعديلات")}
+function closeAll(){document.querySelectorAll(".modal").forEach(m=>m.style.display="none")}
+render();
+</script>
+</body>
+</html>
